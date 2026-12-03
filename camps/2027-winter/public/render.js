@@ -1,7 +1,7 @@
 import {refundHtml} from './refund.js';
 const money=n=>'NT$ '+n.toLocaleString('zh-TW'),line='https://lin.ee/NTY6jV8',date=s=>s.slice(5).replace('-','/');
 const topicName=t=>Array.isArray(t)?t[0]:t,paras=d=>[].concat(d).map(p=>`<p>${p}</p>`).join('');
-const heroMedia=c=>c.video?`<video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="assets/${c.video.poster}" width="1080" height="1080" aria-label="${c.video.label}"><source src="assets/${c.video.webm}" type="video/webm"><source src="assets/${c.video.mp4}" type="video/mp4"><img src="assets/${c.image}" width="1080" height="1080" alt="${c.imageAlt||c.name+'主題介紹'}"></video>`:`<img src="assets/${c.image}" width="800" height="800" alt="${c.name}主題介紹">`;
+const heroMedia=c=>c.video?`<video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="assets/${c.video.poster}" width="1080" height="1080" aria-label="${c.video.label}"><source src="assets/${c.video.webm}" type="video/webm"><source src="assets/${c.video.mp4}" type="video/mp4"><img src="assets/${c.video.fallback||c.image}" width="1080" height="1080" alt="${c.imageAlt||c.name+'主題介紹'}"></video>`:`<img src="assets/${c.image}" width="800" height="800" alt="${c.name}主題介紹">`;
 export const publicCamps=camps=>camps.filter(c=>!c.retired);
 const enroll=(c,p='')=>`register.html?camp=${c.id}${p?'&plan='+p:''}`;
 const priceMarkup=base=>`<span data-base-price="${base}">營隊費用 ${money(base)}</span>`;

@@ -37,6 +37,6 @@ test('retired essential camp is hidden and forwards to the robot camp',()=>{
  for(const stale of ['小小樂高工程師','SPIKE Essential','一至二年級','course-essential'])assert.ok(!visible.includes(stale),stale);
  assert.ok(!fs.readFileSync('backend/Catalog.gs','utf8').includes('"essential"'));
  const robot=fs.readFileSync('dist/course-robot.html','utf8');
- for(const s of ['AI 的第一步：讓機器人自己感測、判斷、行動','robot-loop.webm','robot-loop.mp4','robot-poster.jpg','playsinline','孩子沒寫過程式，跟得上嗎？','og:image" content="https://www.creativstacks.info/camps/2027-winter/assets/robot.webp'])assert.ok(robot.includes(s),s);
+ for(const s of ['AI 的第一步：讓機器人自己感測、判斷、行動','robot-loop.webm','robot-loop.mp4','robot-poster.jpg','playsinline','孩子沒寫過程式，跟得上嗎？','og:image" content="https://www.creativstacks.info/camps/2027-winter/assets/robot-ad.webp'])assert.ok(robot.includes(s),s);
  assert.ok(!/AI 機器人|樂高 AI/.test(robot));
 });
