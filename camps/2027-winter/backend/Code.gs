@@ -2,7 +2,7 @@
  * CONSENT_VERSION. Keep REGISTRATION_OPEN false until acceptance is complete.
  * Public endpoint never exposes records. Run setup() once as the owner. */
 const FOLDER_ID = '1ouGXc0d-3iIANtWskI8l14NjLfAqjwhR';
-const HEADERS = ['編號','建立時間','請求ID','資料指紋','營隊ID','營隊名稱','方案ID','方案名稱','日期','費用','早托日期','孩子姓名','年級','學校','家長','電話','Email','緊急聯絡人','緊急電話','飲食過敏','備註','推薦人','經驗','組裝能力','同意版本','同意時間','戶外告知','處理狀態','家長信狀態','家長信次數','家長信時間','家長信錯誤','管理員信狀態','管理員信次數','管理員信時間','管理員信錯誤','得知管道'];
+const HEADERS = ['編號','建立時間','請求ID','資料指紋','營隊ID','營隊名稱','方案ID','方案名稱','日期','費用','早托日期','孩子姓名','年級','學校','家長','電話','Email','緊急聯絡人','緊急電話','飲食過敏','備註','推薦人','經驗','組裝能力','同意版本','同意時間','戶外告知','處理狀態','家長信狀態','家長信次數','家長信時間','家長信錯誤','管理員信狀態','管理員信次數','管理員信時間','管理員信錯誤'];
 const HEARD_FROM=["親友／同學家長介紹","Facebook","Instagram","Google 搜尋","Google 地圖","LINE 官方帳號／LINE 群組","學校／安親班傳單","路過看到教室","舊生／曾上過課","其他"];
 function heardFrom_(v){const s=String(v==null?'':v).trim();if(!s)return '';if(s.length>70||/[\x00-\x1f]/.test(s)||!(HEARD_FROM.includes(s)&&s!=='其他'||/^其他：.{1,60}$/.test(s)))throw new Error('請選擇得知課程的管道');return s;}
 
@@ -51,9 +51,9 @@ function doPost(e){
  if(v.consentVersion!==props.getProperty('CONSENT_VERSION'))return json_({ok:false,saved:false,message:'規則版本已更新，請重新整理並閱讀。'});
  checkAbuse_(v,rows);verifyChallenge_(v);
  const id='W27-'+Utilities.getUuid().slice(0,8).toUpperCase(),now=new Date().toISOString();
- const row=[id,now,v.requestId,fingerprint,c.id,c.name,p.id,p.name,c.dates.join(', '),valid.total,v.early.join(', '),v.child,String(v.grade),v.school,v.parent,v.phone,v.email,v.emergencyName,v.emergencyPhone,v.diet,v.notes,v.referral,v.experience,String(v.ability===true),v.consentVersion,now,c.id==='rc'?'知悉安排；待詳細活動同意':'不適用','待聯絡','待寄送',0,'','','待寄送',0,'','',v.heardFrom];
- if(sheet.getRange(1,HEADERS.length).getValue()==='')sheet.getRange(1,HEADERS.length).setValue('得知管道').setFontWeight('bold');
- writing=true;sheet.appendRow(row.map(safe_));SpreadsheetApp.flush();
+ const row=[id,now,v.requestId,fingerprint,c.id,c.name,p.id,p.name,c.dates.join(', '),valid.total,v.early.join(', '),v.child,String(v.grade),v.school,v.parent,v.phone,v.email,v.emergencyName,v.emergencyPhone,v.diet,v.notes,v.referral,v.experience,String(v.ability===true),v.consentVersion,now,c.id==='rc'?'知悉安排；待詳細活動同意':'不適用','待聯絡','待寄送',0,'','','待寄送',0,'',''];
+ const hfHead=rows[0]||[];let hfCol=hfHead.indexOf('得知管道')+1;if(!hfCol){hfCol=Math.max(sheet.getLastColumn(),HEADERS.length)+1;if(sheet.getMaxColumns()<hfCol)sheet.insertColumnsAfter(sheet.getMaxColumns(),hfCol-sheet.getMaxColumns());sheet.getRange(1,hfCol).setValue('得知管道').setFontWeight('bold');}
+ writing=true;sheet.appendRow(row.map(safe_));if(v.heardFrom)sheet.getRange(sheet.getLastRow(),hfCol).setValue(safe_(v.heardFrom));SpreadsheetApp.flush();
  return json_({ok:true,registrationId:id,campName:c.name,dateLabel:c.dates.join(', '),planName:p.name,total:valid.total});
  }catch(err){return json_({ok:false,saved:writing?undefined:false,message:writing?'收件結果尚未確認，請使用相同資料重試或聯絡老師。':'無法受理：'+String(err.message).slice(0,160)});}finally{if(lock)lock.releaseLock();}
 }
