@@ -11,4 +11,4 @@ test('neutralize spreadsheet formulas and preserve leading-zero phone',()=>{asse
 
 test('Taiwan early bird boundary and unchanged care fees',()=>{const last=Date.parse('2026-11-01T23:59:59.999+08:00'),end=Date.parse('2026-11-02T00:00:00+08:00');for(const price of [5800,4300,7000,5200]){assert.equal(context.campTotal(price,2,last),price-500+200);assert.equal(context.campTotal(price,2,end),price+200);}assert.equal(context.earlyBirdDiscount(end),0)});
 
-test("Essential price increase includes early bird and care",()=>{const v={...valid(),camp:"essential",plan:"standard",grade:"1",early:["2027-02-01"]};assert.equal(context.validate_(v).total,4800)});
+test("Robot camp replaces Essential: grade 3+, NT$5,200 plus early care (test clock is in early-bird period)",()=>{const v={...valid(),camp:"robot",plan:"standard",grade:"3",early:["2027-02-01"]};assert.equal(context.validate_(v).total,4800);for(const grade of ["1","2"])assert.throws(()=>context.validate_({...v,grade}));assert.throws(()=>context.validate_({...v,camp:"essential",grade:"1"}))});
