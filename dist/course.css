@@ -54,3 +54,5 @@
 @media(max-width:750px){.faq-list p{margin-right:0}}
 @media(prefers-reduced-motion:reduce){.faq-list details[open] p{animation:none}}
 @media print{.mobile-booking{display:none}}
+.fee-notice{background:#fff0e3;border-radius:12px;padding:16px 18px;margin:-8px 0 26px;font-size:14px;line-height:1.75;color:var(--ink,#152640)}.fee-notice p{margin:0}.fee-notice-price{white-space:nowrap}.fee-notice b.fee-notice-price{color:#9d390e}.fee-notice p+p{margin-top:6px}.fee-notice .fee-notice-title{color:#9d390e;font-weight:700;margin-bottom:4px}@media(max-width:750px){.fee-notice{padding:14px 16px;font-size:13.5px}}
+.mobile-booking span [data-price-new]{display:inline}

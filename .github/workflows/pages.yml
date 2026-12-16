@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 2027 學費調整：台灣時間 3/11 00:05 與 07:05 自動重建，讓網頁 HTML 直接輸出新價（見 scripts/price-change.json）。
+  # GitHub 排程可能延遲；網頁內的 price-change.js 會在午夜先切換畫面。cron 不含年份，2027 調價完成後可刪除這兩行。
+  schedule:
+    - cron: "5 16 10 3 *"
+    - cron: "5 23 10 3 *"
 permissions:
   contents: read
   pages: write
@@ -25,6 +30,7 @@ jobs:
         run: |
           node scripts/build-site.mjs
           node scripts/test-seo.mjs
+          node scripts/test-price-change.mjs
           node scripts/test-schedule.mjs
           node scripts/test-site.mjs
           node scripts/test-recaptcha.mjs

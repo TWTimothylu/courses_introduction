@@ -10,6 +10,8 @@ const org={'@type':'EducationalOrganization','@id':base+'#organization',name:'�
 const pages=[{file:'index.html',url:base,title:'台北萬華兒童程式・樂高機器人課程｜創意方塊',description:'創意方塊機器人教室位於台北萬華，提供國小至高中適齡的樂高機器人、Scratch 與 Python 課程，6 人以下小班教學。查看課程內容、費用、每週課表，預約免費體驗。',image:'class.jpg'},...courses.map(c=>({file:'course-'+c.id+'.html',url:base+'course-'+c.id+'.html',title:'台北萬華'+c.name+'｜'+c.grade.split('｜')[0]+'・創意方塊',description:'台北萬華'+c.name+'，適合'+c.grade.replace('｜','（')+'）。6 人以下小班教學。'+c.intro+'查看課程費用與每週課表，預約免費體驗。',image:'seo-'+c.id+'.jpg',course:c})),{file:'trial.html',url:base+'trial.html',title:'預約免費體驗｜台北萬華樂高・Scratch・Python｜創意方塊',description:'預約創意方塊機器人教室免費體驗，填寫孩子年級、想體驗的課程與偏好時段。送出後請加入官方 LINE，讓老師與您聯絡確認體驗安排。',image:'class.jpg'}];
 // Render the very same homepage cards at build time; filtering still enhances them in the browser.
 const elements={};const context={document:{getElementById:id=>elements[id]??=( {textContent:'',innerHTML:''})}};
+// PRICE_NOW=ISO 時間：模擬建置日期，用來檢查學費生效前後的首頁卡片（見 scripts/price-change.json）。
+if(process.env.PRICE_NOW){const fixed=Date.parse(process.env.PRICE_NOW);context.Date=class extends Date{static now(){return fixed;}};}
 vm.runInNewContext(read('dist/app.js').split('const gradeControl=')[0]+"\nrenderCourses('all');",context,{timeout:1000});
 let home=read('dist/index.html');
 home=home.replace(/<div class="course-grid" id="course-grid">[\s\S]*?<\/div><p class="fine">/,()=>'<div class="course-grid" id="course-grid">'+elements['course-grid'].innerHTML.replaceAll('.html?grade=all','.html')+'</div><p class="fine">');

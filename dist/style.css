@@ -138,3 +138,4 @@ html:has(.site-header){scroll-padding-top:92px}
 @media(max-width:380px){.site-header .button.small span{display:none}.brand small{letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 @media print{.reveal{opacity:1;transform:none}.site-header{position:static}}
+.price-change{font-size:13px;line-height:1.6;color:var(--muted);margin:4px 0 0}.price-change span{display:inline-block}

@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-16｜五個常態課程頁與首頁課程卡片加學費調整公告（Claude，已發布）
+- 依上層資料夾 PRICING_UPDATE_2027.md：新價 2027-03-11 起生效（簡易班 7,200、其他四門 8,400），3/10 以前報名維持原價；在學生續報原課程不變，轉課才適用新價。
+- 價格本身未改：course-details.json、app.js（首頁卡片）、FAQ、手機底部列、JSON-LD／meta 都仍是原價。只在詳情頁費用卡的價格下方加 <aside class="fee-notice">；新價寫在 build-course-pages.mjs 頂端的 newPrice 對照表，原價取 c.price。無倒數計時，營隊頁未動。
+- 樣式：course.css 檔尾 .fee-notice，沿用 .offer-course-link 的淺橘底 #fff0e3／深橘字 #9d390e，價格不斷行；course.css 快取版本改 20261216-fee。
+- 驗證：重建前先確認產生器輸出與現有五頁逐位元相同；重建後五頁只差公告與 CSS 版本，index／trial／sitemap 不變。瀏覽器 1024px 與 375px 檢查無水平溢出；test-seo、test-offer、test-schedule、test-site 通過（test-site 檢查的是尚未重建的 _site）。
+- 首頁（同日，使用者同意）：app.js 第 3–4 行新增 newPrice 對照表，課程卡片價格下方加一行灰色小字 <p class="price-change">2027/3/11 起調整為 NT$ X（3/10 前報名維持原價）</p>，括號部分 inline-block 避免斷在中間；style.css 檔尾 .price-change。index.html 的 app.js／style.css 快取版本改 20261216-fee，並以 build-course-pages（含 build-seo）重建靜態卡片。不用橫幅，避免看起來像促銷壓力。test-seo、test-offer、test-schedule 通過；722px 與 375px 無水平溢出。
+- 自動切換（同日，使用者同意三項都做）：生效日與新價只寫在 scripts/price-change.json；dist/app.js 的 priceChange 與 dist/price-change.js 的日期須一致，build-course-pages 會檢查，不一致就建置失敗。
+  - 建置時間在 2027-03-11 00:00（台灣）以前：原價包在 <span data-price-new="新價">，公告加 data-price-notice；詳情頁的費用卡、FAQ 費用、底部預約列與首頁卡片都適用。price-change.js（首頁與五個詳情頁載入，已加進 build-site 發布白名單）在午夜換成新價並隱藏公告，頁面開著跨午夜也會切換。
+  - 建置時間在生效日以後：直接輸出新價、不輸出公告與 price-change.js（首頁 index.html 仍載入它，無作用）。PRICE_NOW=ISO 時間 可模擬建置日期（build-course-pages 與 build-seo）。
+  - pages.yml 新增 schedule（UTC 3/10 16:05、23:05＝台灣 3/11 00:05、07:05）重建發布，並加跑 scripts/test-price-change.mjs。cron 不含年份，調價後可刪。公開 repo 若 60 天無 commit，GitHub 會停用排程，因此不能只靠排程。
+  - .mobile-booking span 是 display:block，價格 span 需 .mobile-booking span [data-price-new]{display:inline}；course.css 版本 20261216-auto、app.js 版本 20261216-auto。
+  - 驗證：test-price-change、test-seo、test-offer、test-schedule 通過；在暫存複本跑 build-site＋test-site（119 檔，今天與模擬 3/11 兩種建置）通過；以 HTTP 預覽實測 Python 詳情頁與首頁，模擬午夜後價格全部換新、公告隱藏，無 console 錯誤。注意：file:// 預覽不會執行頁面腳本，測切換要用 HTTP。
+  - 使用者 Google 日曆已建 2027-03-11 09:00 提醒：檢查網站、確認排程是否成功、收尾清除程式。
+- 發布：同日 commit 並 push main，由 GitHub Actions 建置發布（本機 _site 未重建）。只提交本次學費相關檔案；工作區其他既有未提交修改（.gitignore、README、Catalog.gs、email-preview、memory 其他檔、搬移說明）未納入。3/11 之後收尾：course-details.json 與 app.js 的 price 改成新價，移除 priceChange／price-change.js／price-change.json／test-price-change 與 pages.yml 的 schedule 和測試行、詳情頁公告程式。
+
+---
+
 ## 2026-12-03｜第三梯改為「樂高智慧機器人營」（Claude）
 - 依 `文宣設計/2027冬令營/專案文檔/樂高智慧機器人營_網站更新說明.md`。使用者要求另建新頁、不直接覆蓋舊頁，舊頁不可再被瀏覽，並處理報名系統。
 - 資料：camps.json 新增 id `robot`（course-robot.html，國小三年級以上 grades 3–7，SPIKE Prime，5,200 元，2/1–2/3）。舊 `essential` 保留原資料並標 `retired:true, redirectTo:'robot'`；build 以 publicCamps() 濾除，不出現在首頁、日期篩選、報名選項、dist/camps.json、sitemap 與 backend/Catalog.gs。
