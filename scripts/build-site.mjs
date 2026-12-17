@@ -17,6 +17,14 @@ for(const name of fs.readdirSync(path.join(root,'dist'))){
 fs.mkdirSync(path.join(out,'camps'),{recursive:true});
 fs.copyFileSync(path.join(root,'camps/index.html'),path.join(out,'camps/index.html'));
 fs.cpSync(path.join(root,'camps/2027-winter/dist'),path.join(out,'camps/2027-winter'),{recursive:true});
+// Limited-time event pages (QR-code landing pages). Unlisted: noindex, not in the sitemap,
+// and no page of the main site links to them. Only the public front-end files are copied.
+const eventsDir=path.join(root,'events');
+if(fs.existsSync(eventsDir))for(const id of fs.readdirSync(eventsDir)){
+ const src=path.join(eventsDir,id);if(!fs.statSync(src).isDirectory())continue;
+ fs.mkdirSync(path.join(out,'events',id),{recursive:true});
+ for(const name of fs.readdirSync(src))if(/^[\w-]+\.(html|css|js)$/.test(name))fs.copyFileSync(path.join(src,name),path.join(out,'events',id,name));
+}
 const base='https://www.creativstacks.info/';
 const campMap=fs.readFileSync(path.join(out,'camps/2027-winter/sitemap.xml'),'utf8');
 const urls=campMap.match(/<url>[\s\S]*?<\/url>/g).join('\n');

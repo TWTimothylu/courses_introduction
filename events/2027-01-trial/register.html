@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>活動報名｜2027 一月限定體驗活動｜創意方塊</title>
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="event.css?v=20261217">
+</head>
+<body>
+<header class="topbar">
+  <a href="../../" class="brand"><img src="../../assets/brand-logo-small.webp" width="56" height="56" alt=""><span>創意方塊<small>機器人教室</small></span></a>
+  <a class="back" href="./">← 返回活動介紹</a>
+</header>
+<main class="layout">
+  <aside class="intro-panel">
+    <p class="eyebrow">JANUARY 2027 · LIMITED EVENT</p>
+    <h1>一月限定<br><span>體驗活動</span></h1>
+    <p class="intro-text">每份表單填寫一位孩子的資料。<br>送出後，報名確認信會寄到您的 Email。</p>
+    <div class="steps">
+      <h2>報名流程</h2>
+      <ol>
+        <li><b>01</b><div><strong>填寫報名表</strong><p>每位孩子填寫一份。</p></div></li>
+        <li><b>02</b><div><strong>收到確認信</strong><p>系統自動寄出，請留意垃圾郵件匣。</p></div></li>
+        <li><b>03</b><div><strong>活動前通知</strong><p>活動前會再以 Email 通知注意事項。</p></div></li>
+      </ol>
+    </div>
+  </aside>
+
+  <section class="form-panel" aria-labelledby="form-title">
+    <div class="form-heading">
+      <span class="badge">活動報名</span>
+      <h2 id="form-title">填寫報名資料</h2>
+      <p>標示 <span aria-hidden="true">*</span> 為必填。</p>
+    </div>
+    <p id="closed-notice" class="preview-notice" role="status" hidden>報名即將開放，請稍後再回來。目前表單不會送出資料。</p>
+    <form id="event-form" novalidate>
+      <div class="trap" aria-hidden="true"><label>Company<input name="website" autocomplete="off" tabindex="-1"></label></div>
+      <fieldset id="session-fieldset" hidden>
+        <legend><span>00</span> 選擇場次</legend>
+        <label>參加場次 <span>*</span><select name="session"><option value="">請選擇場次</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend><span>01</span> 關於孩子</legend>
+        <div class="fields">
+          <label>小朋友名字 <span>*</span><input name="childName" autocomplete="off" maxlength="40" required placeholder="請填寫孩子姓名"></label>
+          <label>目前就讀年級 <span>*</span><select name="grade" required><option value="">請選擇年級</option><option value="0">幼兒園</option><option value="1">國小一年級</option><option value="2">國小二年級</option><option value="3">國小三年級</option><option value="4">國小四年級</option><option value="5">國小五年級</option><option value="6">國小六年級</option><option value="7">國中一年級</option><option value="8">國中二年級</option><option value="9">國中三年級</option></select></label>
+          <label class="full">就讀學校 <span>*</span><input name="school" maxlength="80" required placeholder="例如：○○國小"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>02</span> 家長聯絡資料</legend>
+        <div class="fields">
+          <label>家長如何稱呼 <span>*</span><input name="parentName" autocomplete="name" maxlength="40" required placeholder="例如：陳媽媽、林先生"></label>
+          <label>家長手機 <span>*</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="09xx-xxx-xxx"></label>
+          <label class="full">家長 Email <span>*</span><input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"><small>報名確認信與活動通知會寄到這個信箱，請確認拼字正確。</small></label>
+          <label class="full">備註 <small>選填</small><textarea name="notes" rows="3" maxlength="800" placeholder="例如：與手足一起報名、飲食或身體狀況需注意的地方。"></textarea></label>
+        </div>
+      </fieldset>
+      <div class="consent-box">
+        <label class="consent"><input type="checkbox" name="consent" required><span>我是孩子的家長或監護人，已閱讀並同意以下個人資料使用說明。<b> *</b></span></label>
+        <details><summary>個人資料使用說明</summary>
+          <p>創意方塊機器人教室蒐集本表所填寫的孩子姓名、年級、學校及家長聯絡資料，僅用於本次活動報名、寄送確認信與活動通知、聯絡與活動安排。</p>
+          <p>資料將存放於教室管理的 Google 試算表，並透過 Google 服務寄送通知。僅供辦理本活動的人員使用，不用於未經同意的行銷。</p>
+          <p>資料於上述目的所需期間內保留。您可回覆確認信聯絡教室，申請查閱、更正、停止使用或刪除資料。不提供必要資料時，我們將無法受理報名。</p>
+        </details>
+      </div>
+      <div id="registrationCaptcha" style="margin:24px 0"></div>
+      <p class="submit-note">本表單使用 Google reCAPTCHA，適用 Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">隱私權政策</a>與<a href="https://policies.google.com/terms" target="_blank" rel="noopener">服務條款</a>。</p>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <button class="submit" id="submit-button" type="submit" disabled>報名即將開放</button>
+    </form>
+  </section>
+</main>
+<footer>創意方塊機器人教室 · 讓孩子的想像，真的動起來。</footer>
+<dialog id="success-dialog" aria-labelledby="success-title">
+  <button class="close" type="button" aria-label="關閉">×</button>
+  <div class="success-mark" aria-hidden="true">✓</div>
+  <span class="badge">報名已收到</span>
+  <h2 id="success-title">報名完成，<br>期待活動見！</h2>
+  <p id="receipt-message"></p>
+  <button class="dismiss" type="button">我知道了</button>
+</dialog>
+<script type="module" src="register.js?v=20261217"></script>
+</body>
+</html>

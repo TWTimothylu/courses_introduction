@@ -30,6 +30,12 @@ for(const file of files){
   assert.ok(fs.existsSync(target),`${file}: missing ${value}`);
  }
 }
+// Event pages are unlisted: noindex, absent from the sitemap, and never linked from the rest of the site.
+for(const file of files){
+ const rel=path.relative(root,file).replaceAll('\\','/');
+ if(rel.startsWith('events/')){if(file.endsWith('.html'))assert.ok(fs.readFileSync(file,'utf8').includes('name="robots" content="noindex'),rel+' must be noindex');}
+ else if(/\.(html|js|xml)$/.test(file))assert.ok(!/events\//.test(fs.readFileSync(file,'utf8')),rel+' must not link to event pages');
+}
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,12);
 assert.ok(!sitemap.includes('register.html'));

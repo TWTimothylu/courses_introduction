@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-17｜2027 一月限定體驗活動落地頁（Claude，已發布）
+- 與外部單位合作的活動，需要 QR code 用的固定網址：/events/2027-01-trial/（介紹頁）與 register.html（報名頁）。網址已交給使用者製作 QR code，不可改名。
+- 不公開入口：noindex,nofollow、不進 sitemap、官網不放連結；test-site.mjs 新增檢查（非 events 頁面的 html/js/xml 不得出現 events/）。build-site.mjs 只複製 events/*/ 第一層的 html/css/js，backend 與 README 不發布。
+- 內容尚未提供，介紹頁全部顯示「即將公布」。不加 LINE（合作活動）。
+- 報名：config.js endpoint 留空 → 表單停用並顯示「報名即將開放」。後台為獨立 Apps Script＋setup() 自動建立的獨立試算表，用 teacher_lu 寄確認信、管理員通知寄 arway.lu。含 reCAPTCHA、蜜罐、表單 token、3 秒、每小時 3 筆、requestId 去重。部署步驟見 events/2027-01-trial/README.md。
+- 未完成：clasp 登入過期（invalid_rapt），後台尚未建立部署；需使用者以 teacher_lu 照 README 建立，再把 exec 網址填入 config.js。活動前通知信尚未自動化。
+
+---
+
 ## 2026-12-16｜五個常態課程頁與首頁課程卡片加學費調整公告（Claude，已發布）
 - 依上層資料夾 PRICING_UPDATE_2027.md：新價 2027-03-11 起生效（簡易班 7,200、其他四門 8,400），3/10 以前報名維持原價；在學生續報原課程不變，轉課才適用新價。
 - 價格本身未改：course-details.json、app.js（首頁卡片）、FAQ、手機底部列、JSON-LD／meta 都仍是原價。只在詳情頁費用卡的價格下方加 <aside class="fee-notice">；新價寫在 build-course-pages.mjs 頂端的 newPrice 對照表，原價取 c.price。無倒數計時，營隊頁未動。
