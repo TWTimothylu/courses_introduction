@@ -26,3 +26,12 @@
 - 確認信裡的日期／時間／地點：改 Code.gs 頂端 EVENT，然後「管理部署作業 → 編輯 → 新版本」（網址不變）。
 - 場次：家長在報名頁自己選。config.js 的 sessions（name）與 Code.gs 的 SESSIONS 要同步改；Code.gs 另有 capacity（每場名額，預設 16），額滿會擋下報名。試算表「聯絡進度」填「取消」的報名不佔名額。
 - 活動前通知信：目前未自動寄送，屆時從報名管理表的 Email 欄另外寄送（或再加批次寄信功能）。
+
+## 認識課程的組裝動畫（robot-build.js）
+
+- 模型原檔在 `model/`（Studio 2.0 的 `robot.io`、匯出的 `robot.ldr`、完成圖 `robot.png`），不會發布到網站。
+- 改了模型後重新產生 `robot-model.js`（需要本機裝好 Studio 2.0，並在任一資料夾 `npm i meshoptimizer` 供減面用）：
+  `MESHOPT_DIR=<裝 meshoptimizer 的資料夾> LDRAW_RATIO=0.5 LDRAW_ERR=0.004 LDRAW_MIN_EDGE=1e9 node scripts/bake-ldraw.mjs events/2027-01-trial/model/robot.ldr events/2027-01-trial/robot-model.js`
+  然後把 `robot-build.js` 裡 `robot-model.js?v=` 的版本號改掉。
+- 同一個瀏覽器只播一次（localStorage `ev-robot-built-v1`）；網址加 `?robot=replay` 可重播測試。
+- 看過、系統開「減少動態效果」或不支援 WebGL 時，顯示 `dist/assets/event-robot-720.webp` 完成圖。

@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-18｜1/10 活動頁「認識課程」樂高機器人組裝動畫（Claude，2026-12-18 發布）
+- 使用者用 Studio 2.0 畫好 26 零件、11 步的 SPIKE 小車（原檔在 events/2027-01-trial/model/）。scripts/bake-ldraw.mjs 讀本機 Studio 的 LDraw 零件庫、用 meshoptimizer 減面，烘成 robot-model.js（gzip 約 270 KB，接近該區才載入）；robot-build.js 自寫 WebGL 繪製，不用外部套件。
+- 流程：往下滑逐步組裝（可倒退）→ 原地轉一圈 → 開出去繞一大圈（鏡頭拉遠拉高）→ 開回原位，共 6 秒，期間鎖捲動、可按「跳過動畫」→ 收回捲動區（位置不跳）。localStorage ev-robot-built-v1 只播一次；?robot=replay 可重播。看過／減少動態／無 WebGL 顯示 dist/assets/event-robot-720.webp。
+- 驗證：build-site、test-site、test-seo 通過；1280px 與 375px 逐格截圖確認組裝、繞圈、完成畫面，無水平溢出、無主控台錯誤。
+- Studio 橡膠色以 10000＋色號表示（10322），烘焙時已換算。
+
 ## 2026-12-17（下午）｜1/10 活動頁改版（Claude，2026-12-18 發布）
 - 套用雲端 Claude 與使用者做的 event-page-2027-01-10 patch（文案、主視覺輪播 event.js），再依使用者要求以資訊設計重排整頁；使用者指示先不要推上線。
 - 新順序（家長掃碼後的問題順序）：主視覺＋重點三項（日期／對象／地點）→ 活動資訊（單一卡片：場次表＋地點、費用、家長、攜帶、主辦，標籤欄共用 22% 對齊）→ 活動流程 01–03 → 認識課程（＋號圖解、4 種能力、現場優惠）→ 常見問題（陪同、攜帶已移入活動資訊）→ 報名。文案未改寫，只重組。
@@ -22,6 +28,8 @@
 - 後台已建立（2026-12-18，teacher_lu）：Apps Script「1/10 玩樂高體驗活動報名後台」scriptId 1ThIk5CQslzj1wfy8NYFuNUFFKV27AqzdD3N5fMoF3SQ-j0fvEmjKTKwL（backend/.clasp.json），部署 @1 的 exec 已填入 config.js；使用者已設 RECAPTCHA_SECRET_KEY 並執行 setup，status 回 ready:true。注意：clasp create-script 會用預設值覆蓋 appsscript.json，需從 git 還原再 push。reCAPTCHA 只接受 creativstacks.info 網域，本機無法完成送出測試，要上線後實測。
 
 - 使用者確認（2026-12-18）：場次 09:00–10:20、10:40–12:00 與地點「家吶子台式居酒屋／台北市萬華區東園街 68-4 號」正確。地圖連結（店名＋地址的 Google 地圖搜尋）加在介紹頁主視覺與活動資訊、報名頁摘要、確認信（EVENT.mapUrl）。
+
+- 場次分頁（2026-12-18）：setup 會呼叫 setupSessionSheets_，在報名管理表建「第一場」「第二場」分頁（FILTER 公式自動帶出該場、排除聯絡進度含「取消」者，顯示人數／名額／剩餘）；後台部署 @3；使用者已自行執行 setup。成功視窗改欄位排版（5fa7e74）。測試報名 E2701-B32D00BC 需改為已取消。
 
 ## 2026-12-17｜2027 一月限定體驗活動落地頁（Claude，已發布）
 - 與外部單位合作的活動，需要 QR code 用的固定網址：/events/2027-01-trial/（介紹頁）與 register.html（報名頁）。網址已交給使用者製作 QR code，不可改名。

@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://www.creativstacks.info/assets/class.jpg">
 <meta property="og:locale" content="zh_TW">
 <link rel="icon" href="../../assets/favicon.png">
-<link rel="stylesheet" href="event.css?v=20261218d">
+<link rel="stylesheet" href="event.css?v=20261218e">
 </head>
 <body class="event-landing">
 <header class="topbar">
@@ -107,6 +107,14 @@
   <section class="ev-section">
     <p class="ev-kicker">認識課程</p>
     <h2>樂高機器人，就是會動的樂高</h2>
+    <div class="ev-build" data-robot-build>
+      <div class="ev-build-stage">
+        <img class="ev-build-img" src="../../assets/event-robot-720.webp" width="720" height="720" loading="lazy" decoding="async" alt="用樂高 SPIKE 馬達、感應器和主機組成的機器人小車">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ev-build-hud" aria-hidden="true"><span class="ev-build-step">往下滑，一起組一台機器人</span><span class="ev-build-bar"><i></i></span></div>
+        <button type="button" class="ev-build-skip">跳過動畫</button>
+      </div>
+    </div>
     <div class="ev-equation">
       <figure><img src="../../assets/robot-build-1200.webp" srcset="../../assets/robot-build-640.webp 640w, ../../assets/robot-build-1200.webp 1200w" sizes="(max-width:860px) 40vw, 33vw" width="1200" height="900" loading="lazy" decoding="async" alt="孩子動手組裝樂高積木"><figcaption><b>樂高積木</b>孩子都玩過的積木</figcaption></figure>
       <span class="ev-op" aria-hidden="true">+</span>
@@ -143,6 +151,7 @@
   </section>
 </main>
 <footer>創意方塊機器人教室 · 讓孩子的想像，真的動起來。</footer>
+<script type="module" src="robot-build.js?v=20261218b"></script>
 <script src="event.js?v=20261217c" defer></script>
 </body>
 </html>
