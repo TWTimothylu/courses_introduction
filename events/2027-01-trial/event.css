@@ -211,20 +211,16 @@ dialog[open] .success-mark{animation:mark-pop .5s .15s cubic-bezier(.3,1.5,.5,1)
 .receipt dd{margin:0;font-size:15px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .receipt dd small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
 
-/* 認識課程：往下滑組裝樂高機器人（robot-build.js） */
-.ev-build{--stage:min(78svh,600px);margin:28px 0 36px}
+/* 認識課程：樂高機器人自動組裝動畫（robot-build.js） */
+.ev-build{margin:28px 0 36px}
 .ev-build-stage{position:relative;height:min(64vh,480px);border-radius:20px;background:radial-gradient(ellipse at 50% 60%,#fff 0,#eef3f8 70%);border:1px solid var(--line);overflow:hidden}
 .ev-build-img{display:block;height:100%;width:auto;max-width:100%;margin:auto;object-fit:contain}
-.ev-build canvas,.ev-build-hud,.ev-build-skip{display:none}
-.ev-build.is-live{height:calc(var(--stage) + 320vh)}
-.ev-build.is-live .ev-build-stage{position:sticky;top:calc((100svh - var(--stage)) / 2);height:var(--stage)}
+.ev-build canvas,.ev-build-hud,.ev-build-replay{display:none}
 .ev-build.is-live .ev-build-img{display:none}
 .ev-build.is-live canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
 .ev-build.is-live .ev-build-hud{display:flex;position:absolute;left:20px;right:20px;bottom:18px;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--ink)}
 .ev-build-bar{flex:1;height:6px;border-radius:6px;background:#dbe3ec;overflow:hidden}
 .ev-build-bar i{display:block;height:100%;background:var(--orange);transform:scaleX(0);transform-origin:left}
-.ev-build.is-live .ev-build-skip{display:block;position:absolute;top:14px;right:14px;border:1px solid var(--line);background:#ffffffd9;border-radius:30px;padding:6px 14px;font-size:13px;color:var(--muted);cursor:pointer}
-.ev-build.is-live.is-done{height:auto}
-.ev-build.is-done .ev-build-stage{position:relative;top:auto}
-.ev-build.is-done .ev-build-skip,.ev-build.is-done .ev-build-bar{display:none}
-@media(max-width:700px){.ev-build{--stage:min(64svh,470px);margin:20px -8px 28px}.ev-build-stage{height:min(56vh,380px)}}
+.ev-build.is-done .ev-build-bar{display:none}
+.ev-build.is-live.is-done .ev-build-replay{display:block;position:absolute;top:14px;right:14px;border:1px solid var(--line);background:#ffffffd9;border-radius:30px;padding:6px 14px;font-size:13px;color:var(--muted);cursor:pointer}
+@media(max-width:700px){.ev-build{margin:20px -8px 28px}.ev-build-stage{height:min(58vh,400px)}}
