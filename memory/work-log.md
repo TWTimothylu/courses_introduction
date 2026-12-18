@@ -21,6 +21,8 @@
 
 - 後台已建立（2026-12-18，teacher_lu）：Apps Script「1/10 玩樂高體驗活動報名後台」scriptId 1ThIk5CQslzj1wfy8NYFuNUFFKV27AqzdD3N5fMoF3SQ-j0fvEmjKTKwL（backend/.clasp.json），部署 @1 的 exec 已填入 config.js；使用者已設 RECAPTCHA_SECRET_KEY 並執行 setup，status 回 ready:true。注意：clasp create-script 會用預設值覆蓋 appsscript.json，需從 git 還原再 push。reCAPTCHA 只接受 creativstacks.info 網域，本機無法完成送出測試，要上線後實測。
 
+- 使用者確認（2026-12-18）：場次 09:00–10:20、10:40–12:00 與地點「家吶子台式居酒屋／台北市萬華區東園街 68-4 號」正確。地圖連結（店名＋地址的 Google 地圖搜尋）加在介紹頁主視覺與活動資訊、報名頁摘要、確認信（EVENT.mapUrl）。
+
 ## 2026-12-17｜2027 一月限定體驗活動落地頁（Claude，已發布）
 - 與外部單位合作的活動，需要 QR code 用的固定網址：/events/2027-01-trial/（介紹頁）與 register.html（報名頁）。網址已交給使用者製作 QR code，不可改名。
 - 不公開入口：noindex,nofollow、不進 sitemap、官網不放連結；test-site.mjs 新增檢查（非 events 頁面的 html/js/xml 不得出現 events/）。build-site.mjs 只複製 events/*/ 第一層的 html/css/js，backend 與 README 不發布。

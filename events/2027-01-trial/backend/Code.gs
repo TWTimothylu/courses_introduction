@@ -18,6 +18,7 @@ const EVENT = Object.freeze({
   time: '',      // 各場時間寫在 SESSIONS，確認信會帶出該場時間
   place: '家吶子台式居酒屋（台北市萬華區東園街 68-4 號）',
   notes: '',     // 例：請攜帶水壺
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%AE%B6%E5%90%B6%E5%AD%90%E5%8F%B0%E5%BC%8F%E5%B1%85%E9%85%92%E5%B1%8B%20%E5%8F%B0%E5%8C%97%E5%B8%82%E8%90%AC%E8%8F%AF%E5%8D%80%E6%9D%B1%E5%9C%92%E8%A1%9768-4%E8%99%9F',
   pageUrl: 'https://www.creativstacks.info/events/2027-01-trial/'
 });
 // 場次：家長自己選。name 必須與網站 events/2027-01-trial/config.js 的 sessions 完全一致。
@@ -141,14 +142,14 @@ function submit_(raw){
 
 function esc_(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function eventLines_(){
-  return [['活動',EVENT.name],['日期',EVENT.date],['時間',EVENT.time],['地點',EVENT.place]].filter(x=>x[1]);
+  return [['活動',EVENT.name],['日期',EVENT.date],['時間',EVENT.time],['地點',EVENT.place],['地圖',EVENT.mapUrl]].filter(x=>x[1]);
 }
 function parentMail_(r){
   const info=eventLines_().concat(r[2]?[['場次',r[2]]]:[]).concat([['報名編號',r[1]],['參加者',r[3]+'（'+r[4]+'）']]);
   const text=r[6]+' 您好：\n\n已收到 '+r[3]+' 的「'+EVENT.name+'」報名，謝謝您！\n\n'+info.map(x=>x[0]+'：'+x[1]).join('\n')+(EVENT.notes?'\n\n注意事項：'+EVENT.notes:'')+'\n\n活動前我們會再以 Email 寄送活動通知。活動資訊：'+EVENT.pageUrl+'\n如需更改或取消，請直接回覆這封信。\n\n創意方塊機器人教室';
   const html='<div style="font-family:Arial,\'Microsoft JhengHei\',sans-serif;color:#152640;line-height:1.8;max-width:560px">'+
     '<p>'+esc_(r[6])+' 您好：</p><p>已收到 <b>'+esc_(r[3])+'</b> 的「'+esc_(EVENT.name)+'」報名，謝謝您！</p>'+
-    '<table style="border-collapse:collapse;background:#f5f7fa;border-radius:8px;width:100%">'+info.map(x=>'<tr><td style="padding:8px 14px;color:#637083;white-space:nowrap">'+esc_(x[0])+'</td><td style="padding:8px 14px;font-weight:bold">'+esc_(x[1])+'</td></tr>').join('')+'</table>'+
+    '<table style="border-collapse:collapse;background:#f5f7fa;border-radius:8px;width:100%">'+info.map(x=>'<tr><td style="padding:8px 14px;color:#637083;white-space:nowrap">'+esc_(x[0])+'</td><td style="padding:8px 14px;font-weight:bold">'+(x[0]==='地圖'?'<a href="'+esc_(x[1])+'" style="color:#b94413">開啟 Google 地圖</a>':esc_(x[1]))+'</td></tr>').join('')+'</table>'+
     (EVENT.notes?'<p><b>注意事項：</b>'+esc_(EVENT.notes)+'</p>':'')+
     '<p>活動前我們會再以 Email 寄送活動通知。<br><a href="'+EVENT.pageUrl+'" style="color:#b94413">查看活動資訊</a></p><p>如需更改或取消，請直接回覆這封信。</p><p>創意方塊機器人教室</p></div>';
   return {to:r[COL.email],subject:'【創意方塊】已收到「'+EVENT.name+'」報名｜'+r[3],body:text,htmlBody:html,name:SETTINGS.senderName,replyTo:SETTINGS.sender};
