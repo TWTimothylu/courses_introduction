@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>報名｜1/10 玩樂高體驗活動｜創意方塊機器人教室</title>
 <link rel="icon" href="../../assets/favicon.png">
-<link rel="stylesheet" href="event.css?v=20261218c">
+<link rel="stylesheet" href="event.css?v=20261218d">
 </head>
 <body>
 <header class="topbar">
@@ -87,14 +87,18 @@
   <div class="success-mark" aria-hidden="true">✓</div>
   <span class="badge">報名已收到</span>
   <h2 id="success-title">報名完成，<br>期待活動見！</h2>
-  <p id="receipt-message"></p>
-  <p class="ev-done-note">送出表單就完成報名，不需要另外加 LINE 或來電確認。</p>
+  <dl class="receipt">
+    <div><dt>報名編號</dt><dd id="receipt-id"></dd></div>
+    <div><dt>參加者</dt><dd id="receipt-child"></dd></div>
+    <div><dt>場次</dt><dd id="receipt-session"></dd></div>
+    <div><dt>確認信</dt><dd><span id="receipt-email"></span><small>沒收到請看一下垃圾郵件匣</small></dd></div>
+  </dl>
   <div class="ev-line-invite">
     <p><b>想多認識樂高機器人課程？</b>加入官方 LINE，可以直接問老師，也能收到課程與活動消息。</p>
     <a class="ev-line" href="https://lin.ee/7FoFpdM" target="_blank" rel="noopener">加入官方 LINE ↗</a>
   </div>
   <button class="dismiss" type="button">我知道了</button>
 </dialog>
-<script type="module" src="register.js?v=20261218c"></script>
+<script type="module" src="register.js?v=20261218d"></script>
 </body>
 </html>

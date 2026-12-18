@@ -204,3 +204,9 @@ dialog[open] .success-mark{animation:mark-pop .5s .15s cubic-bezier(.3,1.5,.5,1)
 @media(max-width:420px){.session-options{grid-template-columns:1fr}}
 .map-link{color:var(--orange);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .ev-keyfacts .map-link{color:inherit;text-decoration-color:var(--orange)}
+.receipt{margin:20px 0 0;padding:4px 18px;background:var(--bg);border-radius:12px}
+.receipt div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.receipt div:first-child{border-top:0}
+.receipt dt{font-size:13px;color:var(--muted);padding-top:1px}
+.receipt dd{margin:0;font-size:15px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.receipt dd small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}

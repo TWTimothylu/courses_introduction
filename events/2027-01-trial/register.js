@@ -65,7 +65,8 @@ form.addEventListener('submit',event=>{
   busy=false;
   if(result&&result.ok){
    completed=true;button.textContent='報名已收到';
-   document.getElementById('receipt-message').textContent='已收到 '+data.childName+' 的報名（編號 '+result.registrationId+'），場次：'+data.session+'。確認信會寄到 '+data.email+'，也請留意垃圾郵件匣。';
+   const put=(id,v)=>{document.getElementById(id).textContent=v;};
+   put('receipt-id',result.registrationId);put('receipt-child',data.childName);put('receipt-session',data.session);put('receipt-email',data.email);
    dialog.showModal();
   }else{captcha.reset();button.disabled=false;button.innerHTML='重新送出報名 <span>→</span>';fail(result?.message||'暫時無法完成報名，請稍後再試。');}
  }).catch(()=>{
