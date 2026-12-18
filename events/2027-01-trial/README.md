@@ -24,5 +24,5 @@
 ## 之後要改內容
 - 活動介紹：直接改 index.html。
 - 確認信裡的日期／時間／地點：改 Code.gs 頂端 EVENT，然後「管理部署作業 → 編輯 → 新版本」（網址不變）。
-- 場次：config.js 的 sessions 與 Code.gs 的 SESSIONS 要同時改成一樣的陣列。
+- 場次：家長在報名頁自己選。config.js 的 sessions（name）與 Code.gs 的 SESSIONS 要同步改；Code.gs 另有 capacity（每場名額，預設 16），額滿會擋下報名。試算表「聯絡進度」填「取消」的報名不佔名額。
 - 活動前通知信：目前未自動寄送，屆時從報名管理表的 Email 欄另外寄送（或再加批次寄信功能）。

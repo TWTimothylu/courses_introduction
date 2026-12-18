@@ -4,6 +4,23 @@
 
 ---
 
+## 2026-12-17（下午）｜1/10 活動頁改版（Claude，2026-12-18 發布）
+- 套用雲端 Claude 與使用者做的 event-page-2027-01-10 patch（文案、主視覺輪播 event.js），再依使用者要求以資訊設計重排整頁；使用者指示先不要推上線。
+- 新順序（家長掃碼後的問題順序）：主視覺＋重點三項（日期／對象／地點）→ 活動資訊（單一卡片：場次表＋地點、費用、家長、攜帶、主辦，標籤欄共用 22% 對齊）→ 活動流程 01–03 → 認識課程（＋號圖解、4 種能力、現場優惠）→ 常見問題（陪同、攜帶已移入活動資訊）→ 報名。文案未改寫，只重組。
+- 修正：輪播快速連點會被平滑捲動重設（加 target＋900ms 保護）；標題「思考力」「（星期日）上午」用 .nowrap 避免孤字；CSS 版本 20261217d、JS 20261217c。
+- 驗證：build-site、test-site 通過；1280px 與 375px 無水平溢出，報名頁不受影響。
+- 待確認（照交接）：場次時間、家吶子「場地協力」寫法與地址；報名頁場次與 Apps Script 後台尚未建立。
+
+---
+
+- 加官方 LINE（https://lin.ee/7FoFpdM）：常見問題「還有其他問題」改為加 LINE 問老師；報名成功視窗註明「送出表單就完成報名，不需另外加 LINE」，下方附加 LINE 邀請。event.css 版本 20261217e（兩頁同步）。
+
+- 報名頁依活動重整（2026-12-18）：標題改 1/10 玩樂高體驗活動；左欄加日期/場次/地點/名額摘要；年級限國小 1–6；場次依年級自動安排（1–3 第一場、4–6 第二場），不用選；後台 SESSIONS 加 capacity 16，額滿擋下（聯絡進度含「取消」不佔名額）；確認信帶日期、地點、場次。build-site 改為清空 _site 內容而非刪資料夾（Windows 資料夾被占用時 EBUSY）。
+
+- 場次改為家長自選（使用者要求）：報名表第一段「01 選擇場次」兩張場次卡；選年級時若還沒選場次會先勾建議場次，選到不同年級的場次只提醒不擋。後台只驗場次名稱與名額，不再依年級分。
+
+- 後台已建立（2026-12-18，teacher_lu）：Apps Script「1/10 玩樂高體驗活動報名後台」scriptId 1ThIk5CQslzj1wfy8NYFuNUFFKV27AqzdD3N5fMoF3SQ-j0fvEmjKTKwL（backend/.clasp.json），部署 @1 的 exec 已填入 config.js；使用者已設 RECAPTCHA_SECRET_KEY 並執行 setup，status 回 ready:true。注意：clasp create-script 會用預設值覆蓋 appsscript.json，需從 git 還原再 push。reCAPTCHA 只接受 creativstacks.info 網域，本機無法完成送出測試，要上線後實測。
+
 ## 2026-12-17｜2027 一月限定體驗活動落地頁（Claude，已發布）
 - 與外部單位合作的活動，需要 QR code 用的固定網址：/events/2027-01-trial/（介紹頁）與 register.html（報名頁）。網址已交給使用者製作 QR code，不可改名。
 - 不公開入口：noindex,nofollow、不進 sitemap、官網不放連結；test-site.mjs 新增檢查（非 events 頁面的 html/js/xml 不得出現 events/）。build-site.mjs 只複製 events/*/ 第一層的 html/css/js，backend 與 README 不發布。

@@ -13,16 +13,20 @@ const SETTINGS = Object.freeze({
 });
 // 活動資訊：會出現在確認信。內容確定後在這裡更新，再「部署→管理部署作業→新版本」。
 const EVENT = Object.freeze({
-  name: '2027 一月限定體驗活動',
-  date: '',      // 例：2027/1/23（六）
-  time: '',      // 例：14:00–16:00
-  place: '',     // 例：台北市萬華區莒光路347巷20號1樓
+  name: '1/10 玩樂高體驗活動',
+  date: '2027/1/10（日）',
+  time: '',      // 各場時間寫在 SESSIONS，確認信會帶出該場時間
+  place: '家吶子台式居酒屋（台北市萬華區東園街 68-4 號）',
   notes: '',     // 例：請攜帶水壺
   pageUrl: 'https://www.creativstacks.info/events/2027-01-trial/'
 });
-// 場次：必須與網站 events/2027-01-trial/config.js 的 sessions 完全一致；空陣列代表不分場次。
-const SESSIONS = [];
-const GRADES = {0:'幼兒園',1:'國小一年級',2:'國小二年級',3:'國小三年級',4:'國小四年級',5:'國小五年級',6:'國小六年級',7:'國中一年級',8:'國中二年級',9:'國中三年級'};
+// 場次：家長自己選。name 必須與網站 events/2027-01-trial/config.js 的 sessions 完全一致。
+// capacity = 每場名額；聯絡進度填「取消」的報名不算名額。
+const SESSIONS = [
+  {name:'第一場 09:00–10:20', capacity:16},
+  {name:'第二場 10:40–12:00', capacity:16}
+];
+const GRADES = {1:'國小一年級',2:'國小二年級',3:'國小三年級',4:'國小四年級',5:'國小五年級',6:'國小六年級'};
 const PRIVACY_VERSION = '2026-12-17-v1';
 const HEADERS = ['報名時間','報名編號','場次','小朋友名字','年級','學校','家長稱呼','家長手機','家長Email','備註','報名來源','個資使用同意','同意條款版本','聯絡進度','確認信狀態','寄信時間','寄信錯誤','寄信嘗試次數','管理員通知狀態','請求識別碼'];
 const COL = Object.freeze({email:8,mailStatus:14,mailTime:15,mailError:16,mailAttempts:17,adminStatus:18,requestId:19});
@@ -61,8 +65,8 @@ function validate_(d){
   if(d.consent!==true)throw new Error('請勾選個人資料使用同意');
   const grade=String(d.grade);
   if(!Object.prototype.hasOwnProperty.call(GRADES,grade))throw new Error('請選擇年級');
-  const session=clean_(d.session,60,'場次',SESSIONS.length>0);
-  if(SESSIONS.length&&!SESSIONS.includes(session))throw new Error('請選擇場次');
+  const slot=SESSIONS.filter(s=>s.name===String(d.session||''))[0];
+  if(!slot)throw new Error('請選擇場次');
   const phone=String(d.phone||'').replace(/[ -]/g,'');
   if(!/^(09\d{8}|\+8869\d{8})$/.test(phone))throw new Error('請確認手機號碼，例：0912-345-678');
   const email=String(d.email||'').trim().toLowerCase();
@@ -70,7 +74,7 @@ function validate_(d){
   const requestId=String(d.submissionId||'');
   if(!/^[0-9a-f-]{36}$/i.test(requestId))throw new Error('請重新整理頁面後再試');
   return {
-    session:SESSIONS.length?session:'',
+    session:slot.name,
     childName:clean_(d.childName,40,'小朋友名字',true),
     grade:GRADES[grade],
     school:clean_(d.school,80,'就讀學校',true),
@@ -102,6 +106,12 @@ function recentCount_(sheet,email,phone){
   const hourAgo=Date.now()-3600000,tail=p=>String(p).replace(/\D/g,'').slice(-9);
   return rows.filter(r=>new Date(r[0]).getTime()>hourAgo&&(String(r[COL.email]).toLowerCase()===email||tail(r[7])===tail(phone))).length;
 }
+function isFull_(sheet,session){
+  const slot=SESSIONS.find(s=>s.name===session);if(!slot)return false;
+  const last=sheet.getLastRow();if(last<2)return false;
+  const rows=sheet.getRange(2,1,last-1,14).getValues();
+  return rows.filter(r=>r[2]===session&&String(r[13]).indexOf('取消')<0).length>=slot.capacity;
+}
 
 function submit_(raw){
   const d=validate_(raw);
@@ -114,6 +124,7 @@ function submit_(raw){
     if(existing)return {ok:true,saved:true,registrationId:existing[1],duplicate:true};
     if(!raw.token||!cache.get('form:'+raw.token))throw new Error('表單已過期，請重新整理頁面後再填寫');
     if(Date.now()-Number(raw.startedAt||0)<3000)throw new Error('送出太快了，請確認資料後再送出');
+    if(isFull_(sheet,d.session))throw new Error('「'+d.session+'」已額滿，謝謝您的支持！如想排候補，請加入官方 LINE 留言：https://lin.ee/7FoFpdM');
     if(recentCount_(sheet,d.email,d.phone)>=3)throw new Error('同一聯絡方式短時間內報名次數過多，請稍後再試');
     verifyRecaptcha_(raw.recaptchaToken);
     const regId=SETTINGS.idPrefix+Utilities.getUuid().slice(0,8).toUpperCase();

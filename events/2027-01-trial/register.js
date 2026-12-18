@@ -1,16 +1,32 @@
-import {EVENT} from './config.js?v=20261217';
+import {EVENT} from './config.js?v=20261218c';
 
 const form=document.getElementById('event-form'),button=document.getElementById('submit-button'),error=document.getElementById('form-error'),dialog=document.getElementById('success-dialog');
 const open=Boolean(EVENT.endpoint);
 const requestId=crypto.randomUUID(),startedAt=Date.now();
 let token='',busy=false,completed=false,captcha=null;
 
-// Sessions (場次): shown only when config lists them.
-if(EVENT.sessions.length){
- const select=form.elements.session;
- for(const s of EVENT.sessions){const o=document.createElement('option');o.value=o.textContent=s;select.append(o);}
- select.required=true;document.getElementById('session-fieldset').hidden=false;
+// 場次由家長選；選了年級但還沒選場次時，先幫忙勾建議的那一場。
+const sessionBox=document.getElementById('session-options'),sessionHint=document.getElementById('session-result');
+EVENT.sessions.forEach((s,i)=>{
+ const label=document.createElement('label');label.className='session-card';
+ const input=Object.assign(document.createElement('input'),{type:'radio',name:'session',value:s.name,required:i===0});
+ const text=document.createElement('span');
+ text.innerHTML='<b></b><strong></strong><small></small>';
+ text.querySelector('b').textContent=s.label;text.querySelector('strong').textContent=s.time;text.querySelector('small').textContent=s.audience;
+ label.append(input,text);sessionBox.append(label);
+});
+const picked=()=>EVENT.sessions.find(s=>s.name===form.elements.session.value);
+function checkFit(){
+ const g=Number(form.elements.grade.value),s=picked();
+ const off=Boolean(g&&s&&!s.grades.includes(g));
+ sessionHint.hidden=!off;
+ if(off)sessionHint.textContent='提醒：'+s.label+'的內容是為'+s.audience.replace('建議','')+'設計的，若不是和兄弟姊妹一起參加，建議選另一場。';
 }
+form.elements.grade.addEventListener('change',()=>{
+ if(!picked()){const s=EVENT.sessions.find(x=>x.grades.includes(Number(form.elements.grade.value)));if(s)form.querySelector('input[name=session][value="'+s.name+'"]').checked=true;}
+ checkFit();
+});
+sessionBox.addEventListener('change',checkFit);
 
 function fail(message){error.hidden=false;error.textContent=message;}
 async function callBackend(action,data){
@@ -34,6 +50,7 @@ if(!open){
 form.addEventListener('submit',event=>{
  event.preventDefault();if(!open||busy||completed)return;
  error.hidden=true;
+ if(!picked()){fail('請先選擇要參加的場次。');sessionBox.scrollIntoView({block:'center'});return;}
  if(!form.reportValidity())return;
  const data=Object.fromEntries(new FormData(form));
  data.consent=form.elements.consent.checked;
@@ -48,7 +65,7 @@ form.addEventListener('submit',event=>{
   busy=false;
   if(result&&result.ok){
    completed=true;button.textContent='報名已收到';
-   document.getElementById('receipt-message').textContent='已收到 '+data.childName+' 的報名（編號 '+result.registrationId+'）。確認信會寄到 '+data.email+'，也請留意垃圾郵件匣。';
+   document.getElementById('receipt-message').textContent='已收到 '+data.childName+' 的報名（編號 '+result.registrationId+'），場次：'+data.session+'。確認信會寄到 '+data.email+'，也請留意垃圾郵件匣。';
    dialog.showModal();
   }else{captcha.reset();button.disabled=false;button.innerHTML='重新送出報名 <span>→</span>';fail(result?.message||'暫時無法完成報名，請稍後再試。');}
  }).catch(()=>{

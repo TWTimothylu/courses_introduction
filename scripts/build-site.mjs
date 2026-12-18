@@ -8,8 +8,10 @@ run('scripts/build-course-pages.mjs');
 run('scripts/build.mjs',path.join(root,'camps/2027-winter'));
 // Only this disposable output may be cleared. dist is maintained source.
 const out=path.join(root,'_site');
-fs.rmSync(out,{recursive:true,force:true});
+// Clear its contents rather than the folder itself: on Windows another program
+// (a preview server, Explorer) can hold the folder open and block rmdir.
 fs.mkdirSync(out,{recursive:true});
+for(const f of fs.readdirSync(out))fs.rmSync(path.join(out,f),{recursive:true,force:true});
 const allowed=/^(index\.html|style\.css|app\.js|offer\.js|price-change\.js|recaptcha\.js|trial\.(html|css|js)|course-[\w-]+\.html|course\.(css|js)|media\.(css|js)|schedule[\w.-]*\.(js|mjs|css)|sitemap\.xml)$/;
 for(const name of fs.readdirSync(path.join(root,'dist'))){
  if(name==='assets'||allowed.test(name))fs.cpSync(path.join(root,'dist',name),path.join(out,name),{recursive:true});
