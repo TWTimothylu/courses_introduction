@@ -179,6 +179,39 @@ function processMailQueue(){
 }
 
 /** 第一次使用：在 Apps Script 編輯器選 setup 執行並授權。會建立報名試算表（若尚未建立）與每 5 分鐘的寄信排程。 */
+/**
+ * 每個場次一張分頁，用公式從「活動報名」自動帶出該場的報名（已取消的不列入）。
+ * 可重複執行：已存在的分頁會重寫標題與公式，不會影響「活動報名」的資料。
+ */
+function setupSessionSheets_(ss){
+  const src="'"+SETTINGS.sheetName+"'!";
+  const cols=['B','D','E','F','G','H','I','J','N','A'].map(c=>src+c+'2:'+c).join(',');
+  const heads=['序號','報名編號','小朋友名字','年級','學校','家長稱呼','家長手機','家長Email','備註','聯絡進度','報名時間'];
+  SESSIONS.forEach((slot,i)=>{
+    const title=slot.name.split(' ')[0];
+    let sh=ss.getSheetByName(title);
+    if(!sh)sh=ss.insertSheet(title,i+1);
+    sh.clear();
+    const q='"'+slot.name+'"';
+    const active=src+'C2:C='+q+',ISERROR(SEARCH("取消",'+src+'N2:N))';
+    sh.getRange('A1').setValue(slot.name).setFontSize(16).setFontWeight('bold');
+    sh.getRange('A2:F2').setValues([['報名人數','','名額',slot.capacity,'剩餘名額','']]);
+    sh.getRange('B2').setFormula('=SUMPRODUCT(('+src+'C2:C='+q+')*ISERROR(SEARCH("取消",'+src+'N2:N)))');
+    sh.getRange('F2').setFormula('=MAX(0,D2-B2)');
+    sh.getRange('A2:F2').setFontWeight('bold');
+    sh.getRange('A2').setBackground('#eef0f3');sh.getRange('C2').setBackground('#eef0f3');sh.getRange('E2').setBackground('#eef0f3');
+    sh.getRange(3,1,1,heads.length).setValues([heads]).setFontWeight('bold').setBackground('#fbeae0');
+    sh.getRange('B4').setFormula('=IFERROR(SORT(FILTER({'+cols+'},'+active+'),10,TRUE),"目前還沒有報名")');
+    sh.getRange('A4').setFormula('=ARRAYFORMULA(IF(C4:C="","",ROW(C4:C)-3))');
+    sh.getRange('K4:K').setNumberFormat('yyyy/mm/dd hh:mm');
+    sh.setFrozenRows(3);
+    sh.setColumnWidth(1,50);sh.setColumnWidths(2,10,130);sh.setColumnWidth(9,220);
+    sh.getRange('A1:K1').setNote('此分頁由公式自動產生，請不要在這裡輸入。要改資料（例如聯絡進度）請到「'+SETTINGS.sheetName+'」分頁。');
+    sh.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach(p=>p.remove());
+    sh.protect().setDescription('自動產生的場次表').setWarningOnly(true);
+  });
+}
+
 function setup(){
   if(Session.getEffectiveUser().getEmail().toLowerCase()!==SETTINGS.sender)throw new Error('請使用 '+SETTINGS.sender+' 執行與部署');
   const props=PropertiesService.getScriptProperties();
@@ -193,6 +226,7 @@ function setup(){
   sheet.getRange(2,3,sheet.getMaxRows()-1,11).setNumberFormat('@');
   sheet.getRange(2,14,sheet.getMaxRows()-1,1).setDataValidation( // N 欄：聯絡進度
 SpreadsheetApp.newDataValidation().requireValueInList(['待確認','已確認','已取消','已出席'],true).setAllowInvalid(true).build());
+  setupSessionSheets_(ss);
   if(!ScriptApp.getProjectTriggers().some(t=>t.getHandlerFunction()==='processMailQueue'))ScriptApp.newTrigger('processMailQueue').timeBased().everyMinutes(5).create();
   const missing=props.getProperty('RECAPTCHA_SECRET_KEY')?'':'\n⚠ 尚未設定 RECAPTCHA_SECRET_KEY（專案設定→指令碼屬性）。';
   console.log('完成。報名管理表：'+ss.getUrl()+missing);
