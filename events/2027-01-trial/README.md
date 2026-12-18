@@ -33,5 +33,5 @@
 - 改了模型後重新產生 `robot-model.js`（需要本機裝好 Studio 2.0，並在任一資料夾 `npm i meshoptimizer` 供減面用）：
   `MESHOPT_DIR=<裝 meshoptimizer 的資料夾> LDRAW_RATIO=0.5 LDRAW_ERR=0.004 LDRAW_MIN_EDGE=1e9 node scripts/bake-ldraw.mjs events/2027-01-trial/model/robot.ldr events/2027-01-trial/robot-model.js`
   然後把 `robot-build.js` 裡 `robot-model.js?v=` 的版本號改掉。
-- 同一個瀏覽器只播一次（localStorage `ev-robot-built-v1`）；網址加 `?robot=replay` 可重播測試。
-- 看過、系統開「減少動態效果」或不支援 WebGL 時，顯示 `dist/assets/event-robot-720.webp` 完成圖。
+- 每次載入頁面都會重新組一次；如果載入時已經在這一區下方（重新整理回到原位置），會直接收起不播。
+- 系統開「減少動態效果」或不支援 WebGL 時，顯示 `dist/assets/event-robot-720.webp` 完成圖。

@@ -1,8 +1,7 @@
 // 認識課程：往下滑組裝樂高機器人（WebGL，不用外部套件）
 // 1. 滑動時照 Studio 2.0 的步驟一塊塊組起來，往回滑會拆回去
 // 2. 組好後機器人原地轉一圈、開出去繞一大圈再開回原位，播放期間暫停捲動（約 6 秒，可按「跳過動畫」）
-// 3. 同一個瀏覽器只播一次；看過、減少動態效果、或不支援 WebGL 時直接顯示完成圖
-const KEY = 'ev-robot-built-v1';
+// 3. 每次載入頁面都會重新組一次；系統開「減少動態效果」或不支援 WebGL 時直接顯示完成圖
 const box = document.querySelector('[data-robot-build]');
 
 if (box) init(box);
@@ -14,10 +13,7 @@ function init(box) {
   const bar = box.querySelector('.ev-build-bar i');
   const skip = box.querySelector('.ev-build-skip');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { /* 無痕模式：當作沒看過 */ }
-  if (new URLSearchParams(location.search).get('robot') === 'replay') seen = false; // 測試用：?robot=replay 重播
-  if (seen || reduce) return; // 保持靜態完成圖
+  if (reduce) return; // 保持靜態完成圖
 
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
   if (!gl || !gl.getExtension('OES_element_index_uint')) return;
@@ -26,7 +22,7 @@ function init(box) {
   let model = null; let ready = false;
   const io = new IntersectionObserver((es) => {
     if (es.some((e) => e.isIntersecting) && !model) {
-      model = import('./robot-model.js?v=20261218b').then((m) => { setup(m.default); ready = true; draw(); });
+      model = import('./robot-model.js?v=20261218b').then((m) => { setup(m.default); ready = true; onScroll(); draw(); });
     }
   }, { rootMargin: '600px 0px' });
   io.observe(box);
@@ -133,12 +129,14 @@ col+=pow(max(dot(N,normalize(L+V)),0.0),40.0)*0.22;gl_FragColor=vec4(col*a,a);}`
   const BUILD_END = 0.86; // 進度到這裡組好；再往下一點觸發開走
   function onScroll() {
     if (done || drive) return;
+    if (box.getBoundingClientRect().bottom < 0) { finish(true); return; } // 已經滑過整區（沒看到組裝）就直接收起
     const p = scrollProgress();
     progress = clamp(p / BUILD_END);
     if (p >= 0.9 && ready) startDrive();
     draw();
   }
   addEventListener('scroll', onScroll, { passive: true });
+  requestAnimationFrame(onScroll); // 重新整理時瀏覽器可能直接回到下方位置
   addEventListener('resize', () => { draw(); }, { passive: true });
 
   // 播放開走動畫時鎖住捲動
@@ -164,15 +162,15 @@ col+=pow(max(dot(N,normalize(L+V)),0.0),40.0)*0.22;gl_FragColor=vec4(col*a,a);}`
     if (t < DRIVE_MS) requestAnimationFrame(tick); else finish();
   }
 
-  function finish() {
+  function finish(quiet) {
     if (done) return;
     done = true; drive = null; progress = 1;
-    try { localStorage.setItem(KEY, '1'); } catch (e) { /* 忽略 */ }
-    // 把拉長的捲動區收回，畫面上的機器人位置不跳動
-    const before = stage.getBoundingClientRect().top;
+    // 把拉長的捲動區收回：播完時讓機器人留在原位；整區已在畫面上方（例如重新整理時瀏覽器回到原捲動位置）時讓下方內容不跳
+    const anchor = quiet ? box.nextElementSibling || box : stage;
+    const before = anchor.getBoundingClientRect().top;
     box.classList.remove('is-driving');
     box.classList.add('is-done');
-    const after = stage.getBoundingClientRect().top;
+    const after = anchor.getBoundingClientRect().top;
     scrollBy(0, after - before);
     label.textContent = '完成！';
     draw();
