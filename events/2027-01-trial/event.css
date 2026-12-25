@@ -203,6 +203,8 @@ dialog[open] .success-mark{animation:mark-pop .5s .15s cubic-bezier(.3,1.5,.5,1)
 .session-result{background:#fff6e5}
 @media(max-width:420px){.session-options{grid-template-columns:1fr}}
 .map-link{color:var(--orange);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(min-width:701px){.ev-keyfacts div:last-child{flex-basis:100%;border-top:1px solid var(--line)}.ev-keyfacts div:nth-last-child(2){border-right:0}}
+.ev-keyfacts dd span{display:block;font-size:14px;font-weight:400;color:var(--muted)}
 .ev-keyfacts .map-link{color:inherit;text-decoration-color:var(--orange)}
 .receipt{margin:20px 0 0;padding:4px 18px;background:var(--bg);border-radius:12px}
 .receipt div{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}

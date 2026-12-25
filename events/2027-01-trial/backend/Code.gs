@@ -16,7 +16,7 @@ const EVENT = Object.freeze({
   name: '1/10 玩樂高體驗活動',
   date: '2027/1/10（日）',
   time: '',      // 各場時間寫在 SESSIONS，確認信會帶出該場時間
-  place: '家吶子台式居酒屋（台北市萬華區東園街 68-4 號）',
+  place: '台北市萬華區東園街 68-4 號（家吶子台式居酒屋）',
   notes: '',     // 例：請攜帶水壺
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=%E5%AE%B6%E5%90%B6%E5%AD%90%E5%8F%B0%E5%BC%8F%E5%B1%85%E9%85%92%E5%B1%8B%20%E5%8F%B0%E5%8C%97%E5%B8%82%E8%90%AC%E8%8F%AF%E5%8D%80%E6%9D%B1%E5%9C%92%E8%A1%9768-4%E8%99%9F',
   pageUrl: 'https://www.creativstacks.info/events/2027-01-trial/'

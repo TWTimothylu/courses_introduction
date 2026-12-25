@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-12-25｜1/10 活動頁地點改為地址為主、店名為輔（Claude，網頁 2026-12-25 發布）
+- 依使用者要求，介紹頁三處（主視覺、活動資訊、頁尾）與報名頁摘要改為先寫「台北市萬華區東園街 68-4 號」，店名「家吶子台式居酒屋」為輔；「場地協力：家吶子台式居酒屋」是署名，不動。event.css 版本 20261225a（兩頁同步）。
+- 驗證：build-site、test-site、test-seo 通過；1280px 與 375px 截圖確認。
+- 未完成：backend/Code.gs 的 EVENT.place 原始碼已改為地址在前，但 clasp 登入過期（invalid_rapt），尚未部署；線上確認信仍是店名在前。需以 teacher_lu 重新登入後 push，並更新現有部署（exec 網址不變）。
+
 ## 2026-12-18｜1/10 活動頁「認識課程」樂高機器人組裝動畫（Claude，2026-12-18 發布）
 - 使用者用 Studio 2.0 畫好 26 零件、11 步的 SPIKE 小車（原檔在 events/2027-01-trial/model/）。scripts/bake-ldraw.mjs 讀本機 Studio 的 LDraw 零件庫、用 meshoptimizer 減面，烘成 robot-model.js（gzip 約 270 KB，接近該區才載入）；robot-build.js 自寫 WebGL 繪製，不用外部套件。
 - 流程：往下滑逐步組裝（可倒退）→ 原地轉一圈 → 開出去繞一大圈（鏡頭拉遠拉高）→ 開回原位，共 6 秒，期間鎖捲動、可按「跳過動畫」→ 收回捲動區（位置不跳）。原本用 localStorage 只播一次，同日依使用者要求改成每次載入都重播（載入時已在該區下方則直接收起、不鎖捲動）。減少動態／無 WebGL 顯示 dist/assets/event-robot-720.webp。
