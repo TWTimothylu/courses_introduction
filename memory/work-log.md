@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-27｜全站提示：App 內建瀏覽器改用預設瀏覽器開啟（Claude，2026-12-27 發布）
+- 起因：使用者回報 LINE 內建瀏覽器無法正常看機器人動畫（實際原因尚未查明）。依使用者要求，從任何一頁進站都提示改用預設瀏覽器；提示不放圖片。
+- dist/assets/open-in-browser.js 由 scripts/build-site.mjs 加到所有公開頁面（含營隊、活動頁；轉址頁除外），新頁面自動套用；test-site 會檢查。改檔案時記得換 build-site 內的版本號。
+- LINE 用網址參數 openExternalBrowser=1；Android 其他 App 用 intent://；iOS 的 Facebook／Instagram 等顯示步驟與複製連結。按「留在這裡繼續看」後以 sessionStorage 記住，同次瀏覽不再提示。
+- 驗證：部署流程的測試全部通過；以模擬 UA 檢查 15 頁與各 App 分支。未完成：真機上「跳到外部瀏覽器」待使用者實測。
+
 ## 2026-12-27｜兩個課程頁加入樂高機器人組裝動畫（Claude，2026-12-27 發布）
 - 樂高機器人班（prime）與樂高機器人 Python 班（robot-python）在「學習內容」與「課堂現場」之間加 #robot-demo 區塊，沿用 1/10 活動頁的動畫。原本的「課程頁機器人動畫.patch」找不到，依使用者指示重做，預覽確認後上線。
 - 區塊由 scripts/build-course-pages.mjs 產生（robotText 決定哪些課有、說明文字）；檔案在 dist/assets/robot-build/。robot-build.js、robot-model.js 是活動頁檔案的複本（主站頁面不可連到 events/），之後若改動畫，兩邊要一起更新並換版本號。活動頁未改。

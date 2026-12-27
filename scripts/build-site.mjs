@@ -38,11 +38,14 @@ run('scripts/build-legacy.mjs');
 // Redirect-only legacy pages are skipped so a visit is not counted twice.
 const googleTagId='G-MH5D7SY722';
 const googleTag=`<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=${googleTagId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${googleTagId}');</script>`;
+// Prompt shown only inside in-app browsers (LINE, Facebook, Instagram...) on every public page.
+// 404.html is served at any depth, so it needs a root-absolute path.
+const inAppScript=file=>'<script defer src="'+(path.basename(file)==='404.html'?'/':'../'.repeat(path.relative(out,file).split(path.sep).length-1))+'assets/open-in-browser.js?v=20261227"></script>';
 const htmlFiles=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?htmlFiles(path.join(dir,e.name)):e.name.endsWith('.html')?[path.join(dir,e.name)]:[]);
 for(const file of htmlFiles(out)){
  const html=fs.readFileSync(file,'utf8');
  if(html.includes('window.location.replace')||html.includes('googletagmanager.com/gtag/js'))continue;
  if(!html.includes('</head>'))throw new Error('No </head> in '+file);
- fs.writeFileSync(file,html.replace('</head>',googleTag+'</head>'));
+ fs.writeFileSync(file,html.replace('</head>',googleTag+inAppScript(file)+'</head>'));
 }
 console.log('Complete classroom website assembled in _site.');
