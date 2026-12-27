@@ -1,0 +1,19 @@
+/* 課程頁：樂高機器人自動組裝動畫（只有樂高機器人班、樂高機器人 Python 班載入）。
+   robot-build.js、robot-model.js 與 events/2027-01-trial 內的檔案相同，class 名稱也沿用。 */
+.robot-demo{padding-top:80px}
+.robot-demo-heading{display:grid;grid-template-columns:1fr 1fr;gap:24px 70px;align-items:end}
+.robot-demo-heading .eyebrow{grid-column:1/-1;margin:0}
+.robot-demo-heading h2{margin:0}
+.robot-demo-heading p:not(.eyebrow){margin:0;color:var(--muted);line-height:1.9}
+.ev-build{margin:32px 0 0}
+.ev-build-stage{position:relative;height:min(64vh,480px);border-radius:24px;background:radial-gradient(ellipse at 50% 60%,#fff 0,#eef3f8 70%);border:1px solid var(--line);overflow:hidden}
+.ev-build-img{display:block;height:100%;width:auto;max-width:100%;margin:auto;object-fit:contain}
+.ev-build canvas,.ev-build-hud,.ev-build-replay{display:none}
+.ev-build.is-live .ev-build-img{display:none}
+.ev-build.is-live canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.ev-build.is-live .ev-build-hud{display:flex;position:absolute;left:20px;right:20px;bottom:18px;align-items:center;gap:14px;font-size:14px;font-weight:700;color:var(--ink)}
+.ev-build-bar{flex:1;height:6px;border-radius:6px;background:#dbe3ec;overflow:hidden}
+.ev-build-bar i{display:block;height:100%;background:var(--detail-accent);transform:scaleX(0);transform-origin:left}
+.ev-build.is-done .ev-build-bar{display:none}
+.ev-build.is-live.is-done .ev-build-replay{display:block;position:absolute;top:14px;right:14px;border:1px solid var(--line);background:#ffffffd9;border-radius:30px;padding:6px 14px;font-size:13px;color:var(--muted);cursor:pointer}
+@media(max-width:750px){.robot-demo{padding-top:56px}.robot-demo-heading{grid-template-columns:1fr;gap:16px}.ev-build{margin-top:24px}.ev-build-stage{height:min(58vh,400px)}}
